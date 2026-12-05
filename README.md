@@ -46,7 +46,7 @@ git push -u origin main
 ```
 Replace the URL with your own repository URL.
 
-## 4. Deploy on Render
+## 4. Deploy on Streemlit
 1. Render → New + → Web Service.
 2. Connect GitHub and choose this repository.
 3. Build command: `pip install -r requirements.txt`
