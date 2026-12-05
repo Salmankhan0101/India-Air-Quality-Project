@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AQI Prediction</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6fa;color:#182536;font-family:Arial,sans-serif}
+main{max-width:900px;margin:35px auto;padding:18px}.hero{background:#123b5d;color:white;padding:25px;border-radius:14px}
+.panel{background:white;margin-top:18px;padding:24px;border-radius:14px;box-shadow:0 5px 20px #102a4312}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+label{display:block;font-weight:bold;margin-bottom:7px}input,select{width:100%;padding:11px;border:1px solid #cbd5df;border-radius:7px;font-size:15px}
+button{margin-top:20px;padding:13px 22px;background:#087e8b;color:white;border:0;border-radius:7px;font-size:16px;cursor:pointer}
+.result{margin-top:20px;padding:17px;background:#e5f6f0;border-left:5px solid #087e8b;border-radius:7px}
+.error{margin-top:20px;padding:14px;background:#fff0ed;color:#8d2618;border-radius:7px;overflow-wrap:anywhere}
+@media(max-width:600px){.grid{grid-template-columns:1fr}main{margin:5px auto}}
+</style></head>
+<body><main>
+<header class="hero"><h1>AQI Prediction</h1><p>Enter city, date and pollutant values to predict Air Quality Index.</p></header>
+<form class="panel" method="POST"><h2>Enter Air Quality Details</h2><div class="grid">
+<div><label>City</label><select name="City" required>{% for city in cities %}<option value="{{ city }}">{{ city }}</option>{% endfor %}</select></div>
+<div><label>Date</label><input name="Date" type="date" value="{{ today }}" required></div>
+{% for pollutant in pollutants %}<div><label>{{ pollutant }}</label><input name="{{ pollutant }}" type="number" min="0" step="any" value="{{ defaults.get(pollutant, '') }}" required></div>{% endfor %}
+</div><button type="submit">Predict AQI</button>
+{% if prediction is not none %}<div class="result"><h2>Predicted AQI: {{ prediction }}</h2></div>{% endif %}
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+</form></main></body></html>
