@@ -1,0 +1,10 @@
+streamlit>=1.35
+pandas>=2.0
+numpy>=1.26
+joblib>=1.3
+# ⚠️ IMPORTANT: neeche wala version wahi daalein jo aapke notebook mein print hua tha
+# (model/model_meta.json mein "sklearn_version"). Example: scikit-learn==1.5.2
+scikit-learn==1.5.2
+# Sirf tab zaroori jab best model XGBoost ho (model_meta.json mein "best_model": "XGBoost").
+# Safe rehne ke liye rakh sakte hain.
+xgboost>=2.0
