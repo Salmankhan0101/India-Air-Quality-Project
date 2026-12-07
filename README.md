@@ -41,3 +41,6 @@ streamlit run app.py
 | `InconsistentVersionWarning` ya `AttributeError` model load par | sklearn version mismatch, Step 2 dekhein |
 | `ModuleNotFoundError: xgboost` | Sirf tab jab nayi training mein XGBoost best nikle; tab requirements.txt mein `xgboost` add karein |
 | `model/aqi_model.pkl nahi mili` | `model/` folder GitHub par push hua ya nahi check karein |
+
+
+https://india-air-quality-project-yaayl7winbuyxvw8d7p9mj.streamlit.app/
